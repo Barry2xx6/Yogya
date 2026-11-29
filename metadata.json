@@ -1,0 +1,8 @@
+{
+  "name": "Remix ScholarMatch India",
+  "description": "Find, verify eligibility, and track Indian central, state (West Bengal), and private scholarships with document checklists and application kits.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

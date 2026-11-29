@@ -1,0 +1,116 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student account record and verified onboarding fields",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "fullName": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 15 },
+        "dob": { "type": "string", "maxLength": 20 },
+        "fatherName": { "type": "string", "maxLength": 100 },
+        "profileComplete": { "type": "boolean" },
+        "onboardingStep": { "type": "number" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["uid", "fullName", "email"]
+    },
+    "ScholarshipDoc": {
+      "title": "ScholarshipDoc",
+      "description": "Scholarship listing managed by admins and matched for students",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 300 },
+        "provider": { "type": "string", "enum": ["Central", "West Bengal", "Private", "Fellowship", "Other"] },
+        "publishStatus": { "type": "string", "enum": ["Draft", "Published", "Closed"] },
+        "featured": { "type": "boolean" },
+        "isDeleted": { "type": "boolean" },
+        "amount": { "type": "string", "maxLength": 120 },
+        "amountValue": { "type": "number" },
+        "deadline": { "type": "string", "maxLength": 30 }
+      },
+      "required": ["id", "name", "provider", "publishStatus", "isDeleted"]
+    },
+    "AdminDoc": {
+      "title": "AdminDoc",
+      "description": "Server-managed staff administrator profile",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "maxLength": 120 },
+        "name": { "type": "string", "maxLength": 100 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "AdminConfigDoc": {
+      "title": "AdminConfigDoc",
+      "description": "Server/Console-managed email allowlist for admin registration",
+      "type": "object",
+      "properties": {
+        "allowedEmails": { "type": "array" }
+      },
+      "required": ["allowedEmails"]
+    },
+    "ActivityLogDoc": {
+      "title": "ActivityLogDoc",
+      "description": "Immutable admin audit trail log entry",
+      "type": "object",
+      "properties": {
+        "adminUid": { "type": "string" },
+        "adminEmail": { "type": "string", "maxLength": 120 },
+        "action": { "type": "string", "maxLength": 40 },
+        "scholarshipId": { "type": "string", "maxLength": 128 },
+        "changedFields": { "type": "object" },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["adminUid", "adminEmail", "action", "scholarshipId", "timestamp"]
+    },
+    "SearchQueryDoc": {
+      "title": "SearchQueryDoc",
+      "description": "Student scholarship search and category filter telemetry entry",
+      "type": "object",
+      "properties": {
+        "queryText": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 60 },
+        "categories": { "type": "array" },
+        "filterSource": { "type": "string", "enum": ["search", "category_filter", "home_quick_category"] },
+        "lang": { "type": "string", "enum": ["en", "hi", "bn"] },
+        "uid": { "type": "string" },
+        "resultCount": { "type": "number" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["queryText", "category", "categories", "filterSource", "lang", "resultCount", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Private student account & profile record (owner write, admin read)"
+    },
+    "/scholarships/{scholarshipId}": {
+      "schema": "ScholarshipDoc",
+      "description": "Scholarship schemes (published readable by students, admin writable)"
+    },
+    "/admins/{adminUid}": {
+      "schema": "AdminDoc",
+      "description": "Authorized admin accounts (first-3-wins writeBatch)"
+    },
+    "/config/{configId}": {
+      "schema": "AdminConfigDoc",
+      "description": "Site configuration docs"
+    },
+    "/activityLogs/{logId}": {
+      "schema": "ActivityLogDoc",
+      "description": "Append-only audit trail for scholarship & admin events"
+    },
+    "/searchQueries/{queryId}": {
+      "schema": "SearchQueryDoc",
+      "description": "User search & category filter telemetry readable by admins"
+    }
+  }
+}

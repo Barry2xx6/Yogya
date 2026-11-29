@@ -1,0 +1,378 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   Semantic Theme Tokens
+   Light Theme: Paper #F6F4F1, White Cards, Stone #E4DED2, Coral #F95C4B, Black #111111
+   Dark Theme:  Deep Green #0D1A13, Cards #14261C, Borders #25402F, Mint #86D9A3, Gold #EDBB4A
+   All text passes WCAG AA (>= 4.5:1)
+   ========================================================================== */
+:root {
+  color-scheme: light;
+  --theme-bg: #F6F4F1;
+  --theme-surface: #FFFFFF;
+  --theme-surface-subtle: #EFECE6;
+  --theme-surface-elevated: #FFFFFF;
+  --theme-border: #E4DED2;
+  --theme-border-strong: #CCC3B3;
+  --theme-text: #111111;
+  --theme-text-muted: #4A4640;
+
+  /* Coral key CTA buttons with black text in Light Mode */
+  --theme-primary: #F95C4B;
+  --theme-primary-hover: #E64E3E;
+  --theme-primary-foreground: #111111;
+  --theme-primary-text: #111111;
+  --theme-primary-soft: #FDE8E5;
+
+  /* Main Action token (Coral #F95C4B w/ black text in Light; Gold #EDBB4A w/ #0D1A13 in Dark) */
+  --theme-action: #F95C4B;
+  --theme-action-hover: #E64E3E;
+  --theme-action-fg: #111111;
+  --theme-action-soft: #FDE8E5;
+
+  /* Hero Search & small kicker badge */
+  --theme-hero-search: #F95C4B;
+  --theme-hero-search-hover: #E64E3E;
+  --theme-hero-search-fg: #111111;
+  --theme-hero-kicker-bg: #EFECE6;
+  --theme-hero-kicker-fg: #111111;
+  --theme-hero-kicker-border: #E4DED2;
+
+  /* Apply Now buttons: Black with White text in Light */
+  --theme-apply-bg: #111111;
+  --theme-apply-hover: #292929;
+  --theme-apply-fg: #FFFFFF;
+
+  /* Heading accent */
+  --theme-heading-accent: #111111;
+
+  --theme-accent: #F95C4B;
+  --theme-accent-foreground: #111111;
+  --theme-accent-text: #4A4640;
+  --theme-accent-soft: #EFECE6;
+
+  /* Status tokens (never Coral on Rejected/Error) */
+  --theme-success-soft: #DCF5E4;
+  --theme-success-text: #166534;
+  --theme-success-border: #B5E4C6;
+
+  --theme-warning-soft: #F6E3B8;
+  --theme-warning-text: #7A4A00;
+  --theme-warning-border: #E5CA8E;
+
+  --theme-danger-soft: #FDE4E1;
+  --theme-danger-text: #B42318;
+  --theme-danger-border: #F5C2BC;
+  --theme-danger-solid: #B42318;
+  --theme-danger-solid-hover: #961B12;
+  --theme-danger-solid-fg: #FFFFFF;
+
+  --theme-info-soft: #EFECE6;
+  --theme-info-text: #111111;
+  --theme-info-border: #D9D1C3;
+
+  --theme-chart-1: #166534;
+  --theme-chart-2: #111111;
+  --theme-chart-3: #F95C4B;
+  --theme-chart-4: #7A4A00;
+  --theme-chart-5: #4A4640;
+  --theme-chart-6: #948B7E;
+
+  --theme-focus-ring: #111111;
+  --theme-overlay: rgba(17, 17, 17, 0.56);
+  --theme-shadow-card: 0 1px 3px 0 rgba(17, 17, 17, 0.05), 0 1px 2px -1px rgba(17, 17, 17, 0.03);
+  --theme-shadow-elevated: 0 16px 36px -10px rgba(17, 17, 17, 0.12), 0 4px 12px -4px rgba(17, 17, 17, 0.05);
+}
+
+.dark {
+  color-scheme: dark;
+  --theme-bg: #0D1A13;
+  --theme-surface: #14261C;
+  --theme-surface-subtle: #1A3124;
+  --theme-surface-elevated: #182D21;
+  --theme-border: #25402F;
+  --theme-border-strong: #32553F;
+  --theme-text: #EAF2EC;
+  --theme-text-muted: #B3C4B8;
+
+  /* Brand Mint #86D9A3 for secondary buttons, links, Apply now, and general dark CTAs */
+  --theme-primary: #86D9A3;
+  --theme-primary-hover: #9BE3B4;
+  --theme-primary-foreground: #0D1A13;
+  --theme-primary-text: #86D9A3;
+  --theme-primary-soft: rgba(134, 217, 163, 0.14);
+
+  /* Main Action Gold #EDBB4A w/ near-black #0D1A13 text */
+  --theme-action: #EDBB4A;
+  --theme-action-hover: #F3CA6B;
+  --theme-action-fg: #0D1A13;
+  --theme-action-soft: rgba(237, 187, 74, 0.16);
+
+  /* Main Action Gold #EDBB4A ONLY for Search button and small hero kicker label on Homepage */
+  --theme-hero-search: #EDBB4A;
+  --theme-hero-search-hover: #F3CA6B;
+  --theme-hero-search-fg: #0D1A13;
+  --theme-hero-kicker-bg: #EDBB4A;
+  --theme-hero-kicker-fg: #0D1A13;
+  --theme-hero-kicker-border: #EDBB4A;
+
+  /* Apply Now buttons: Brand Mint #86D9A3 with near-black #0D1A13 text */
+  --theme-apply-bg: #86D9A3;
+  --theme-apply-hover: #9BE3B4;
+  --theme-apply-fg: #0D1A13;
+
+  /* Heading accent */
+  --theme-heading-accent: #86D9A3;
+
+  --theme-accent: #86D9A3;
+  --theme-accent-foreground: #0D1A13;
+  --theme-accent-text: #86D9A3;
+  --theme-accent-soft: rgba(134, 217, 163, 0.14);
+
+  /* Distinct Status tokens (clearly different from pale Mint #86D9A3) */
+  --theme-success-soft: #0F2E1D;
+  --theme-success-text: #22C55E;
+  --theme-success-border: #1C4E31;
+
+  --theme-warning-soft: #3A2E0E;
+  --theme-warning-text: #F2B93B;
+  --theme-warning-border: #5C4917;
+
+  --theme-danger-soft: #3B1717;
+  --theme-danger-text: #FF6B6B;
+  --theme-danger-border: #5E2525;
+  --theme-danger-solid: #FF6B6B;
+  --theme-danger-solid-hover: #FF8585;
+  --theme-danger-solid-fg: #0D1A13;
+
+  --theme-info-soft: #1A3124;
+  --theme-info-text: #EAF2EC;
+  --theme-info-border: #25402F;
+
+  --theme-chart-1: #86D9A3;
+  --theme-chart-2: #EDBB4A;
+  --theme-chart-3: #22C55E;
+  --theme-chart-4: #F2B93B;
+  --theme-chart-5: #B3C4B8;
+  --theme-chart-6: #4C6B57;
+
+  --theme-focus-ring: #86D9A3;
+  --theme-overlay: rgba(5, 11, 8, 0.8);
+  --theme-shadow-card: 0 0 0 1px rgba(234, 242, 236, 0.03);
+  --theme-shadow-elevated: 0 20px 44px -12px rgba(0, 0, 0, 0.68);
+}
+
+@theme inline {
+  --color-background: var(--theme-bg);
+  --color-surface: var(--theme-surface);
+  --color-surface-subtle: var(--theme-surface-subtle);
+  --color-surface-elevated: var(--theme-surface-elevated);
+  --color-border: var(--theme-border);
+  --color-border-strong: var(--theme-border-strong);
+  --color-text: var(--theme-text);
+  --color-text-muted: var(--theme-text-muted);
+
+  --color-primary: var(--theme-primary);
+  --color-primary-hover: var(--theme-primary-hover);
+  --color-primary-foreground: var(--theme-primary-foreground);
+  --color-primary-text: var(--theme-primary-text);
+  --color-primary-soft: var(--theme-primary-soft);
+
+  --color-action: var(--theme-action);
+  --color-action-hover: var(--theme-action-hover);
+  --color-action-fg: var(--theme-action-fg);
+  --color-action-soft: var(--theme-action-soft);
+
+  --color-hero-search: var(--theme-hero-search);
+  --color-hero-search-hover: var(--theme-hero-search-hover);
+  --color-hero-search-fg: var(--theme-hero-search-fg);
+  --color-hero-kicker-bg: var(--theme-hero-kicker-bg);
+  --color-hero-kicker-fg: var(--theme-hero-kicker-fg);
+  --color-hero-kicker-border: var(--theme-hero-kicker-border);
+
+  --color-apply-bg: var(--theme-apply-bg);
+  --color-apply-hover: var(--theme-apply-hover);
+  --color-apply-fg: var(--theme-apply-fg);
+  --color-heading-accent: var(--theme-heading-accent);
+
+  --color-accent: var(--theme-accent);
+  --color-accent-foreground: var(--theme-accent-foreground);
+  --color-accent-text: var(--theme-accent-text);
+  --color-accent-soft: var(--theme-accent-soft);
+
+  --color-success-soft: var(--theme-success-soft);
+  --color-success-text: var(--theme-success-text);
+  --color-success-border: var(--theme-success-border);
+
+  --color-warning-soft: var(--theme-warning-soft);
+  --color-warning-text: var(--theme-warning-text);
+  --color-warning-border: var(--theme-warning-border);
+
+  --color-danger-soft: var(--theme-danger-soft);
+  --color-danger-text: var(--theme-danger-text);
+  --color-danger-border: var(--theme-danger-border);
+  --color-danger-solid: var(--theme-danger-solid);
+  --color-danger-solid-hover: var(--theme-danger-solid-hover);
+  --color-danger-solid-fg: var(--theme-danger-solid-fg);
+
+  --color-info-soft: var(--theme-info-soft);
+  --color-info-text: var(--theme-info-text);
+  --color-info-border: var(--theme-info-border);
+
+  --color-overlay: var(--theme-overlay);
+  --color-focus-ring: var(--theme-focus-ring);
+
+  --shadow-card: var(--theme-shadow-card);
+  --shadow-elevated: var(--theme-shadow-elevated);
+
+  --font-display: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif;
+  --font-sans: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif;
+    background-color: var(--theme-bg);
+    color: var(--theme-text);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif;
+    line-height: 1.15;
+  }
+
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--theme-focus-ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--theme-primary-soft);
+    color: var(--theme-primary-text);
+  }
+
+  /* Indic typography: 1-2px larger body (17px min), line-height 1.7, heading 1.3 */
+  html[lang="hi"] body,
+  html[lang="bn"] body {
+    font-family: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  html[lang="hi"] h1,
+  html[lang="hi"] h2,
+  html[lang="hi"] h3,
+  html[lang="hi"] h4,
+  html[lang="bn"] h1,
+  html[lang="bn"] h2,
+  html[lang="bn"] h3,
+  html[lang="bn"] h4 {
+    line-height: 1.3;
+  }
+}
+
+/* Strictly NO uppercase and NO letter-spacing on Hindi or Bengali (preserves conjuncts) */
+html[lang="hi"] *,
+html[lang="bn"] * {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+html[lang="hi"] body,
+html[lang="hi"] p,
+html[lang="hi"] span,
+html[lang="hi"] label,
+html[lang="hi"] button,
+html[lang="hi"] a,
+html[lang="hi"] select,
+html[lang="hi"] input,
+html[lang="bn"] body,
+html[lang="bn"] p,
+html[lang="bn"] span,
+html[lang="bn"] label,
+html[lang="bn"] button,
+html[lang="bn"] a,
+html[lang="bn"] select,
+html[lang="bn"] input {
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+
+/* Safe-area spacing utilities */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.px-safe {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* Subtle motion utilities respecting prefers-reduced-motion */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-up.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-up,
+  .reveal-up.reveal-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom scrollbar using semantic theme border */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--theme-border-strong);
+  border-radius: 9999px;
+}

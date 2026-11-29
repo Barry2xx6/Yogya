@@ -1,0 +1,71 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() { return request.auth != null; }
+    function isOwner(userId) { return isSignedIn() && request.auth.uid == userId; }
+    function isAdmin() { return request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+
+    match /adminSlots/{slot} {
+      allow get: if true;
+      allow create: if slot in ['slot1','slot2','slot3'] && request.auth != null
+        && request.resource.data.keys().hasOnly(['uid']) && request.resource.data.uid == request.auth.uid
+        && getAfter(/databases/$(database)/documents/admins/$(request.auth.uid)).data.slot == slot;
+      allow update, delete: if false;
+    }
+
+    match /admins/{uid} {
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.slot in ['slot1','slot2','slot3']
+        && getAfter(/databases/$(database)/documents/adminSlots/$(request.resource.data.slot)).data.uid == uid;
+      allow read: if request.auth != null && (request.auth.uid == uid || isAdmin());
+      allow update, delete: if false;
+    }
+
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+      allow read: if isAdmin();
+      match /{allSubcollections=**} { allow read, write: if isOwner(userId); }
+    }
+
+    match /scholarships/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /config/siteSettings {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidSearchQuery(data) {
+      return data.keys().hasAll(['queryText', 'category', 'categories', 'filterSource', 'lang', 'resultCount', 'createdAt'])
+        && data.keys().hasOnly(['queryText', 'category', 'categories', 'filterSource', 'lang', 'uid', 'resultCount', 'createdAt'])
+        && data.queryText is string && data.queryText.size() <= 120
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 60
+        && data.categories is list && data.categories.size() >= 1 && data.categories.size() <= 5
+        && data.categories[0] is string && data.categories[0].size() >= 1 && data.categories[0].size() <= 60
+        && data.filterSource in ['search', 'category_filter', 'home_quick_category']
+        && data.lang in ['en', 'hi', 'bn']
+        && data.resultCount is int && data.resultCount >= 0 && data.resultCount <= 10000
+        && data.createdAt == request.time
+        && (!('uid' in data) || data.uid == null || (isSignedIn() && data.uid == request.auth.uid));
+    }
+
+    match /activityLogs/{logId} {
+      allow read, create: if isAdmin();
+      allow update, delete: if false;
+    }
+
+    match /searchQueries/{queryId} {
+      allow read: if isAdmin();
+      allow create: if isValidId(queryId) && isValidSearchQuery(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    match /{document=**} { allow read, write: if false; }
+  }
+}
